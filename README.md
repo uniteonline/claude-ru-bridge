@@ -1,10 +1,10 @@
-# claude-ru-bridge
+# claude-ru-bridge — Claude Code Russian Plugin & Cache-Safe RU ↔ EN Token Saver Proxy
 
-**Cache-safe RU ↔ EN translation proxy & Claude Code plugin (MIT, 0 dependencies, Node.js 18+).**
+**Плагин-переводчик и локальный прокси для Claude Code на русском языке (MIT, 0 зависимостей, Node.js 18+):** убирает **+30–54% «налог на кириллицу»** (перерасход токенов Claude на русском), переводит запросы и `CLAUDE.md` в компактный английский, возвращает ответы по-русски и **сохраняет 95–99% Anthropic Prompt Caching**.
 
-Eliminate Claude's **+30–54% Cyrillic tokenizer tax** on Russian prompts, `CLAUDE.md`, and 5×-priced assistant output tokens — **without breaking Anthropic Prompt Caching (95–99% hit), fenced code blocks, or `tool_use` calls.**
+**English:** Zero-dependency MIT local `/v1/messages` proxy & Claude Code plugin that cuts Claude's **+30–54% Cyrillic tokenizer tax** on Russian prompts, `CLAUDE.md`, and 5×-priced assistant output tokens — **without breaking Anthropic Prompt Caching (95–99% hit), fenced code blocks, `thinking`, or `tool_use` calls.**
 
-> **Русская версия ниже** · Works with **official Anthropic (`api.anthropic.com`)**, **any custom gateway**, **local Ollama / vLLM**, and includes an **optional `--preset modelseed`** (disabled by default).
+> Works with **official Anthropic (`api.anthropic.com`)**, **Claude Sonnet / Haiku**, **local Ollama / vLLM (free)**, **DeepSeek / GPT / any custom gateway**, and includes an **optional `--preset modelseed`** (disabled by default). Full guide: [modelseed.dev/claude-ru-bridge](https://modelseed.dev/claude-ru-bridge/)
 
 ---
 
@@ -128,21 +128,28 @@ node bin/cli.mjs translate-md ./CLAUDE.md --translator-model claude-3-5-haiku-la
 
 ---
 
-## Кратко по-русски
+## Кратко по-русски — экономия токенов Claude Code на кириллице
 
-**`claude-ru-bridge`** — открытый локальный прокси и плагин для Claude Code (MIT, Node.js 18+, 0 внешних зависимостей), который убирает **+30–54% «налог на кириллицу»** в Claude:
+**`claude-ru-bridge`** — открытый плагин и локальный прокси-переводчик для **Claude Code** (MIT, Node.js 18+, 0 внешних зависимостей), решающий проблему **«налога на кириллицу» (+30–54% лишних токенов)** в Claude Opus / Sonnet:
 
-- **Не ломает Prompt Caching (95–99% hit):** локальный двунаправленный SHA-256 кэш гарантирует побайтовое совпадение истории на ходах 2…60 (как ваших сообщений, так и оригинальных английских ответов Claude).
-- **Не портит код и Tool Calls:** `thinking`, `tool_use`, `tool_result`, блоки кода ```` ```...``` ````, пути файлов, URL, флаги и конструкции `[[не переводить]]` проходят без изменений с задержкой 0 мс.
+- **Экономия без поломки Prompt Caching (95–99% hit):** локальный двунаправленный SHA-256 кэш гарантирует побайтовое совпадение истории на ходах 2…60 (как ваших русских сообщений, так и оригинальных английских ответов Claude).
+- **Безопасно для кода и Tool Calls:** `thinking`, `tool_use`, `tool_result`, блоки кода ```` ```...``` ````, пути файлов, URL, флаги и конструкции `[[не переводить]]` проходят без изменений с задержкой 0 мс.
 - **Любой переводчик на выбор:** поддерживает Anthropic (`/v1/messages` — Claude Haiku / Sonnet) и любые OpenAI-совместимые модели (`deepseek-v4-1-flash`, `gpt-6.2-sol`, бесплатный локальный Ollama / vLLM).
 - **Fail-Open надёжность:** при таймауте или ошибке переводчика (8 с) автоматически пропускает оригинал — рабочая сессия не прерывается.
 - **Встроенный `--preset modelseed` (выключен по умолчанию):** по желанию позволяет одним ключом Modelseed запускать Opus + дешёвый переводчик `deepseek-v4-1-flash`.
-- **Команда `translate-md` + плагин `/ru-stats`:** переводит `CLAUDE.md` на сухой английский с бэкапом `.ru.bak` и показывает живую экономию токенов прямо в Claude Code.
+- **Оптимизация `CLAUDE.md` + плагин `/ru-stats`:** команда `translate-md ./CLAUDE.md` переводит русские инструкции на сухой английский с бэкапом `.ru.bak`, а `/ru-stats` показывает живую экономию токенов прямо в Claude Code.
+
+### Частые вопросы (FAQ)
+
+- **Как сэкономить токены в Claude Code при общении на русском?** — Запустите `claude-ru-bridge start`, укажите `ANTHROPIC_BASE_URL=http://127.0.0.1:8788` и переведите `CLAUDE.md` командой `node bin/cli.mjs translate-md ./CLAUDE.md`. Выходные токены Claude стоят в 5× дороже входных, поэтому генерация прозы на английском с локальным обратным переводом даёт −25…−45% чистой экономии на русскоязычных сессиях.
+- **Какую модель лучше поставить переводчиком для Claude Code?** — Для **Claude Opus**: `deepseek-v4-1-flash`, `gpt-6.2-sol`, бесплатный локальный `Ollama (qwen2.5:7b)` или `claude-3-5-haiku-latest` / `claude-sonnet`. Для **Claude Sonnet**: `deepseek-v4-1-flash`, `claude-3-5-haiku-latest` или локальный `Ollama` (использовать Sonnet переводчиком для Sonnet невыгодно).
+- **Как запретить перевод конкретной русской строки (например, текста ошибки UI)?** — Оберните строку в инлайн-код `` `Неверный пароль` `` или двойные скобки `[[Неверный пароль]]` — скобки удалятся, а текст дойдёт до Claude без изменений.
 
 ---
 
 ## Related Open-Core Security & Verification Tools
 
+- [claude-ru-bridge Dedicated Hub & Architecture Guide](https://modelseed.dev/claude-ru-bridge/)
 - [uniteonline/llm-pii-mask-proxy](https://github.com/uniteonline/llm-pii-mask-proxy) — local reversible 152-FZ PII & secrets masking proxy
 - [uniteonline/agent-sandbox-docker](https://github.com/uniteonline/agent-sandbox-docker) — hardened non-root Docker sandbox for coding agents
 - [Prompt Cache Hit Rate Guide (Modelseed Docs)](https://modelseed.dev/docs/prompt-cache-hit-rate-claude-codex/)

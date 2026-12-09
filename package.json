@@ -1,7 +1,7 @@
 {
   "name": "claude-ru-bridge",
   "version": "1.0.0",
-  "description": "Cache-safe RU <-> EN translation proxy & Claude Code plugin that eliminates Claude's +30-54% Cyrillic token tax without breaking Prompt Caching, code blocks, or tool calls.",
+  "description": "Claude Code Russian plugin & cache-safe RU <-> EN translation proxy (MIT, 0 deps): cuts Claude +30-54% Cyrillic token tax while preserving 95-99% Prompt Caching, translates CLAUDE.md, works with Sonnet/Haiku/DeepSeek/Ollama.",
   "type": "module",
   "bin": {
     "claude-ru-bridge": "./bin/cli.mjs"
@@ -12,14 +12,24 @@
   },
   "keywords": [
     "claude-code",
+    "claude-code-plugin",
+    "claude-api",
     "anthropic",
+    "anthropic-proxy",
     "prompt-caching",
     "cyrillic",
     "russian",
+    "russian-language",
     "translation-proxy",
     "token-saver",
+    "token-optimization",
+    "cost-optimization",
+    "claude-md",
+    "claude-opus",
+    "claude-sonnet",
     "deepseek",
     "ollama",
+    "coding-agent",
     "modelseed"
   ],
   "author": "Modelseed Engineering",
